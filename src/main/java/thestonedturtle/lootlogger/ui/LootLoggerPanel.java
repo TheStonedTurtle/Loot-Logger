@@ -289,15 +289,18 @@ public class LootLoggerPanel extends PluginPanel
 		return false;
 	}
 
-	public void addLog(final LTRecord r)
+	public void addLog(final LTRecord r, final boolean autoShowLoot)
 	{
 		// Account for aliases
 		final BossTab tab = BossTab.getByName(r.getName());
 
 		if (lootLog == null)
 		{
-			// Use tab name so when an alias is killed it shows the main boss tab
-			requestLootLog(r.getType(), tab == null ? r.getName() : tab.getName());
+			// Only open the new loot log if config is enabled
+			if (autoShowLoot) {
+				// Use tab name so when an alias is killed it shows the main boss tab
+				requestLootLog(r.getType(), tab == null ? r.getName() : tab.getName());
+			}
 		}
 		else if (lootLog.getName().equalsIgnoreCase(r.getName()) || (tab != null && lootLog.getName().equalsIgnoreCase(tab.getName())))
 		{

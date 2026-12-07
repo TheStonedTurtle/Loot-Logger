@@ -41,6 +41,21 @@ public interface LootLoggerConfig extends Config
 	}
 
 	@ConfigItem(
+			position = 2,
+			keyName = "itemValue",
+			name = "Item Value",
+			description = "Which value to use when calculating item prices"
+					+ "<br>"
+					+ "<br><b>Grand Exchange:</b> Calculate totals using the GE price at time of the latest drop"
+					+ "<br><b>Averaged:</b> Calculate totals by summing the GE prices at the time of each drop"
+					+ "<br><b>High Alchemy:</b> Calculate totals using the High Alchemy value"
+	)
+	default ItemValueTypes valueType()
+	{
+		return ItemValueTypes.GRAND_EXCHANGE;
+	}
+
+	@ConfigItem(
 		position = 3,
 		keyName = "bossButtons",
 		name = "Show boss icons",
@@ -95,14 +110,13 @@ public interface LootLoggerConfig extends Config
 	}
 
 	@ConfigItem(
-		position = 2,
-		keyName = "itemValue",
-		name = "Item Value",
-		description = "Which value to use when calculating item prices"
-					+ "<br>"
-					+ "<br><b>Grand Exchange:</b> Calculate totals using the GE price at time of the latest drop"
-					+ "<br><b>Averaged:</b> Calculate totals by summing the GE prices at the time of each drop"
-					+ "<br><b>High Alchemy:</b> Calculate totals using the High Alchemy value"
+		position = 8,
+		keyName = "autoShowLoot",
+		name = "Auto Show Loot",
+		description = "Toggles whether receiving a loot event while on the main page automatically switches the side panel to that loot page"
 	)
-	default ItemValueTypes valueType() {return ItemValueTypes.GRAND_EXCHANGE;}
+	default boolean autoShowLoot()
+	{
+		return true;
+	}
 }

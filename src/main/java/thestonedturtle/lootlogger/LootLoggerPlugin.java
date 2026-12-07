@@ -277,7 +277,7 @@ public class LootLoggerPlugin extends Plugin
 		sessionData.put(record.getName().toLowerCase(), record);
 		if (config.enableUI())
 		{
-			SwingUtilities.invokeLater(() -> panel.addLog(record));
+			SwingUtilities.invokeLater(() -> panel.addLog(record, config.autoShowLoot()));
 		}
 	}
 

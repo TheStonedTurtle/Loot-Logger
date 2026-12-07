@@ -27,7 +27,6 @@ package thestonedturtle.lootlogger.data;
 import com.google.common.collect.ImmutableMap;
 import lombok.Getter;
 import net.runelite.api.gameval.ItemID;
-import org.graalvm.compiler.lir.alloc.trace.bu.BottomUpAllocator;
 
 @Getter
 public enum Pet

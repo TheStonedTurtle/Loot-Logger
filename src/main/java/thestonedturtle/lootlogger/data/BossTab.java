@@ -49,6 +49,7 @@ public enum BossTab
 	THEATRE_OF_BLOOD("Theatre of Blood", ItemID.VERZIKPET, "Chests / Raids", LootRecordType.EVENT),
 	TOMBS_OF_AMASCUT("Tombs of Amascut", ItemID.WARDENPET_TUMEKEN, "Chests / Raids", LootRecordType.EVENT,
 		ImmutableSet.of("Cache of runes")),
+	THE_FRACTURED_ARCHIVE("Fractured Archive", ItemID.OCELLUSPET, "Chests / Raids", LootRecordType.EVENT),
 
 	BARROWS("Barrows", ItemID.TELETAB_BARROWS, "Chests / Raids", LootRecordType.EVENT),
 	MOONS_OF_PERIL("Moons of Peril", ItemID.DUAL_MACUAHUITL, "Chests / Raids", LootRecordType.EVENT, "Lunar Chest"),
